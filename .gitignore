@@ -1,0 +1,8 @@
+# Dependencies
+node_modules/
+
+# Database files
+users.json
+
+# Environment variables (if you add them later)
+.env

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Authentication</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: #eef2f3; }
+        .card { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 320px; }
+        .tabs { display: flex; margin-bottom: 25px; gap: 10px; }
+        .tab-btn { flex: 1; padding: 10px; border: none; background: none; font-weight: bold; color: #888; cursor: pointer; transition: color 0.3s; border-bottom: 2px solid transparent; }
+        .tab-btn.active { color: #007bff; border-bottom: 2px solid #007bff; }
+        .form-container { position: relative; }
+        form { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hidden { display: none; }
+        input { width: 100%; margin-bottom: 15px; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchForm('login')">Login</button>
+            <button class="tab-btn" onclick="switchForm('register')">Register</button>
+        </div>
+        <div class="form-container">
+            <form id="loginForm" action="/login" method="POST">
+                <input name="username" placeholder="Username" required>
+                <input name="password" type="password" placeholder="Password" required>
+                <button>Sign In</button>
+            </form>
+            <form id="registerForm" class="hidden" action="/register" method="POST">
+                <input name="username" placeholder="Choose Username" required>
+                <input name="password" type="password" placeholder="Choose Password" required>
+                <button>Create Account</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        function switchForm(type) {
+            document.getElementById('loginForm').classList.toggle('hidden', type !== 'login');
+            document.getElementById('registerForm').classList.toggle('hidden', type !== 'register');
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', (i === 0 && type === 'login') || (i === 1 && type === 'register'));
+            });
+        }
+    </script>
+</body>
+</html>

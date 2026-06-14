@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; margin: 0; display: flex; }
+        .sidebar { width: 250px; background: #2c3e50; color: white; height: 100vh; padding: 20px; }
+        .main { flex: 1; padding: 40px; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .logout-btn { color: #ff4757; text-decoration: none; display: block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Dashboard</h2>
+        <p>Welcome back,</p>
+        <h3 id="usernameDisplay">User</h3>
+        <a href="/" class="logout-btn">Logout</a>
+    </div>
+    <div class="main">
+        <div class="card">
+            <h1>Overview</h1>
+            <p>You have successfully authenticated into the system.</p>
+        </div>
+    </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById('usernameDisplay').innerText = params.get('user') || 'User';
+    </script>
+</body>
+</html>
