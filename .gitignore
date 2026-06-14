@@ -6,3 +6,4 @@ users.json
 
 # Environment variables (if you add them later)
 .env
+package-lock.json
